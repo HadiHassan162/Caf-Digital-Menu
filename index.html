@@ -1,0 +1,656 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1">
+<title>Cafe Aal Ball - Menu</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,600;0,900;1,600&family=Cormorant+Garamond:wght@500;600&family=EB+Garamond:ital@0;1&family=IBM+Plex+Mono:wght@500&family=Aref+Ruqaa&display=swap" rel="stylesheet">
+
+<style>
+/* =========================================================
+   Cafe Aal Ball — Menu
+   Printed-menu aesthetic: dotted price leaders, brass rules,
+   espresso-dark ground. Built mobile-first for a QR menu.
+   ========================================================= */
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+:root {
+  --bg: #2A1D15;
+  --parchment: #F4E9D8;
+  --muted: #C3AF90;
+  --brass: #C69A4E;
+  --brass-dim: #6E5730;
+  --crimson: #A8443A;
+
+  --font-display: 'Fraunces', Georgia, serif;
+  --font-name: 'Cormorant Garamond', Georgia, serif;
+  --font-body: 'EB Garamond', Georgia, serif;
+  --font-mono: 'IBM Plex Mono', 'Courier New', monospace;
+  --font-arabic: 'Aref Ruqaa', serif;
+
+  --rule: rgba(198, 154, 78, 0.35);
+  --rule-faint: rgba(198, 154, 78, 0.16);
+  --nav-height: 52px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * { animation-duration: 0.001ms !important; transition-duration: 0.001ms !important; scroll-behavior: auto !important; }
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  background:
+    radial-gradient(ellipse at top, rgba(198, 154, 78, 0.06), transparent 60%),
+    var(--bg);
+  color: var(--parchment);
+  font-family: var(--font-body);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ---------- Header ---------- */
+
+header {
+  padding: clamp(2rem, 8vw, 3rem) 1.5rem 1.5rem;
+  text-align: center;
+}
+
+.header-content h1 {
+  font-family: var(--font-display);
+  font-weight: 900;
+  font-size: clamp(1.85rem, 8vw, 2.6rem);
+  letter-spacing: 0.01em;
+  color: var(--parchment);
+}
+
+.tagline {
+  margin: 0.55rem 0 0;
+  font-family: var(--font-body);
+  font-style: italic;
+  font-size: 0.8rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--brass);
+}
+
+header::after {
+  content: "";
+  display: block;
+  width: 56px;
+  height: 1px;
+  margin: 1.25rem auto 0;
+  background: var(--rule);
+}
+
+/* ---------- Category nav ---------- */
+
+.category-nav {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  display: flex;
+  gap: 0.25rem;
+  overflow-x: auto;
+  padding: 0 1rem;
+  height: var(--nav-height);
+  align-items: center;
+  background: rgba(30, 20, 15, 0.94);
+  backdrop-filter: blur(6px);
+  border-bottom: 1px solid var(--rule-faint);
+  scrollbar-width: none;
+}
+
+.category-nav::-webkit-scrollbar { display: none; }
+
+.category-btn {
+  flex: 0 0 auto;
+  background: none;
+  border: none;
+  color: var(--muted);
+  font-family: var(--font-body);
+  font-size: 0.76rem;
+  letter-spacing: 0.13em;
+  text-transform: uppercase;
+  padding: 0.5rem 0.75rem;
+  cursor: pointer;
+  position: relative;
+  transition: color 0.2s ease;
+}
+
+.category-btn::after {
+  content: "";
+  position: absolute;
+  left: 0.75rem;
+  right: 0.75rem;
+  bottom: 0.2rem;
+  height: 1px;
+  background: var(--brass);
+  transform: scaleX(0);
+  transition: transform 0.2s ease;
+}
+
+.category-btn:hover,
+.category-btn:focus-visible {
+  color: var(--brass);
+}
+
+.category-btn:hover::after,
+.category-btn:focus-visible::after {
+  transform: scaleX(1);
+}
+
+.category-btn:focus-visible {
+  outline: 1px solid var(--brass);
+  outline-offset: 2px;
+}
+
+/* ---------- Menu body ---------- */
+
+main { display: block; }
+
+#menu-container {
+  max-width: 640px;
+  margin: 0 auto;
+  padding: 1.25rem 1.1rem 3.5rem;
+}
+
+.category-section {
+  scroll-margin-top: calc(var(--nav-height) + 12px);
+}
+
+.category-title {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin: 2rem 0 1.1rem;
+  font-family: var(--font-display);
+  font-style: italic;
+  font-weight: 600;
+  font-size: clamp(1.2rem, 5vw, 1.5rem);
+  color: var(--parchment);
+}
+
+.category-title::before,
+.category-title::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: var(--rule);
+}
+
+.category-title .ornament {
+  color: var(--brass);
+  font-size: 0.85rem;
+  flex: 0 0 auto;
+}
+
+.category-separator {
+  display: flex;
+  justify-content: center;
+  gap: 0.4rem;
+  margin: 2.25rem 0;
+}
+
+.category-separator .dot {
+  width: 3px;
+  height: 3px;
+  border-radius: 50%;
+  background: var(--brass-dim);
+  display: inline-block;
+}
+
+/* ---------- Item rows ---------- */
+
+.menu-items-list {
+  display: flex;
+  flex-direction: column;
+}
+
+.menu-item {
+  display: flex;
+  gap: 0.85rem;
+  padding: 0.8rem 0;
+  border-bottom: 1px solid var(--rule-faint);
+  align-items: flex-start;
+}
+
+.menu-item:last-child { border-bottom: none; }
+
+.item-thumb {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  object-fit: cover;
+  flex-shrink: 0;
+  border: 1px solid var(--brass-dim);
+  margin-top: 0.15rem;
+}
+
+.item-main { flex: 1; min-width: 0; }
+
+.item-heading {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: flex-end;
+  column-gap: 0.4rem;
+}
+
+.name-cell,
+.arabic-cell {
+  display: flex;
+  align-items: flex-end;
+  gap: 0.3rem;
+  min-width: 0;
+}
+
+.arabic-cell {
+  justify-content: flex-end;
+}
+
+.menu-item-name {
+  font-family: var(--font-name);
+  font-weight: 600;
+  font-size: clamp(0.98rem, 4vw, 1.15rem);
+  color: var(--parchment);
+  flex-shrink: 1;
+  min-width: 0;
+  overflow-wrap: break-word;
+  line-height: 1.15;
+}
+
+.leader {
+  flex: 1 1 auto;
+  min-width: 8px;
+  border-bottom: 2px dotted var(--brass-dim);
+  margin-bottom: 5px;
+}
+
+.item-price {
+  grid-column: 2;
+  justify-self: center;
+  min-width: 84px;
+  text-align: center;
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  font-size: 0.86rem;
+  letter-spacing: 0.01em;
+  color: var(--brass);
+  white-space: nowrap;
+}
+
+.item-price .currency {
+  color: var(--muted);
+  font-size: 0.68rem;
+  margin-right: 0.15rem;
+}
+
+.menu-item-name-ar {
+  font-family: var(--font-arabic);
+  font-size: 1rem;
+  color: var(--muted);
+  flex-shrink: 1;
+  min-width: 0;
+  text-align: right;
+  overflow-wrap: break-word;
+  line-height: 1.2;
+}
+
+.menu-item-description {
+  font-family: var(--font-body);
+  font-style: italic;
+  font-size: 0.86rem;
+  line-height: 1.4;
+  color: var(--muted);
+  margin-top: 0.25rem;
+}
+
+.menu-item-category.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+/* ---------- Empty state ---------- */
+
+.no-items { text-align: center; padding: 3.5rem 1rem; }
+
+.no-items h3 {
+  font-family: var(--font-display);
+  font-style: italic;
+  font-weight: 600;
+  font-size: 1.3rem;
+  color: var(--parchment);
+  margin-bottom: 0.5rem;
+}
+
+.no-items p { color: var(--muted); font-size: 0.92rem; }
+
+/* ---------- Footer ---------- */
+
+footer {
+  text-align: center;
+  padding: 1.5rem 1rem 2.25rem;
+  border-top: 1px solid var(--rule-faint);
+  color: var(--muted);
+  font-size: 0.74rem;
+  letter-spacing: 0.03em;
+}
+
+/* ---------- Wider screens ---------- */
+
+@media (min-width: 640px) {
+  .item-thumb { width: 56px; height: 56px; }
+  .menu-item-name { font-size: 1.15rem; }
+}
+</style>
+
+<!-- Firebase SDK -->
+<script src="https://www.gstatic.com/firebasejs/8.10.0/firebase-app.js"></script>
+<script src="https://www.gstatic.com/firebasejs/8.10.0/firebase-database.js"></script>
+<script>
+// ---------- Firebase config ----------
+const firebaseConfig = {
+  apiKey: "AIzaSyAD-U0IL2e-EqxsPX2GJNNjLzIjeP4gvNM",
+  authDomain: "aal-ball-cafe-menu-919b4.firebaseapp.com",
+  databaseURL: "https://aal-ball-cafe-menu-919b4-default-rtdb.europe-west1.firebasedatabase.app",
+  projectId: "aal-ball-cafe-menu-919b4",
+  storageBucket: "aal-ball-cafe-menu-919b4.firebasestorage.app",
+  messagingSenderId: "768347692419",
+  appId: "1:768347692419:web:a6774d2d66e4aa262eaab6",
+  measurementId: "G-0Z65WV9VEH"
+};
+
+let database;
+try {
+  firebase.initializeApp(firebaseConfig);
+  database = firebase.database();
+  console.log('✓ Firebase initialized successfully');
+} catch (error) {
+  console.log('Firebase SDK not available, will fall back to localStorage/menu.json:', error.message);
+}
+</script>
+</head>
+<body>
+    <header>
+        <div class="header-content">
+            <h1>☕ Cafe Aal Ball</h1>
+            <p class="tagline">Fresh & Delicious</p>
+        </div>
+    </header>
+
+    <main>
+        <!-- Categories Navigation (Sticky) -->
+        <nav class="category-nav" id="category-nav">
+            <!-- Category buttons will be dynamically generated -->
+        </nav>
+
+        <!-- Menu Items by Category -->
+        <div id="menu-container">
+            <!-- Menu items will be grouped by category -->
+        </div>
+    </main>
+
+    <footer>
+        <p>© 2024 Cafe Aal Ball. Scan QR code to view menu.</p>
+    </footer>
+
+<script>
+// Menu data and configuration
+let menuData = {
+    cafeName: "Cafe Aal Ball",
+    tagline: "Fresh & Delicious",
+    currency: "LBP",
+    currencySymbol: "LBP ",
+    items: []
+};
+
+let useFirebase = false;
+
+// Load menu data from Firebase, localStorage, or JSON file
+async function loadMenuData() {
+    // Try to load from Firebase first (requires Firebase config)
+    try {
+        if (typeof database !== 'undefined') {
+            const snapshot = await database.ref('menuItems').once('value');
+            const items = [];
+
+            snapshot.forEach((childSnapshot) => {
+                items.push({
+                    id: childSnapshot.key,
+                    ...childSnapshot.val()
+                });
+            });
+
+            // Use Firebase even if empty (as long as Firebase is configured)
+            menuData.items = items;
+            useFirebase = true;
+            console.log('✓ Loaded from Firebase:', items.length, 'items');
+            initializeMenu();
+            return;
+        }
+    } catch (error) {
+        console.log('Firebase not available, trying localStorage...');
+    }
+
+    // Try to load from localStorage (works without server)
+    try {
+        const stored = localStorage.getItem('menuData');
+        if (stored) {
+            const data = JSON.parse(stored);
+            if (data.items && data.items.length > 0) {
+                menuData = data;
+                useFirebase = false;
+                console.log('✓ Loaded from localStorage:', data.items.length, 'items');
+                initializeMenu();
+                return;
+            }
+        }
+    } catch (error) {
+        console.log('localStorage not available, trying JSON file...');
+    }
+
+    // Fallback to JSON file
+    try {
+        const response = await fetch('menu.json');
+        if (response.ok) {
+            menuData = await response.json();
+            console.log('✓ Loaded from menu.json');
+        } else {
+            console.log('menu.json not found, starting with empty menu');
+            menuData.items = [];
+        }
+    } catch (error) {
+        console.error('Error loading menu data:', error);
+        menuData.items = [];
+    }
+
+    initializeMenu();
+}
+
+// Initialize the menu
+function initializeMenu() {
+    // Update header
+    document.querySelector('.header-content h1').textContent = `☕ ${menuData.cafeName}`;
+    document.querySelector('.tagline').textContent = menuData.tagline;
+
+    // Generate category navigation and sections
+    generateCategorySections();
+}
+
+// Generate category sections with sticky navigation
+function generateCategorySections() {
+    const categories = [...new Set(menuData.items.map(item => item.category))];
+    const nav = document.getElementById('category-nav');
+    const container = document.getElementById('menu-container');
+
+    // Clear existing content
+    nav.innerHTML = '';
+    container.innerHTML = '';
+
+    if (categories.length === 0) {
+        container.innerHTML = `
+            <div class="no-items">
+                <h3>No items found</h3>
+                <p>Check back later for delicious options!</p>
+            </div>
+        `;
+        return;
+    }
+
+    // Generate category buttons (sticky navigation)
+    categories.forEach(category => {
+        const button = document.createElement('button');
+        button.className = 'category-btn';
+        button.textContent = category;
+        button.addEventListener('click', () => scrollToCategory(category));
+        nav.appendChild(button);
+    });
+
+    // Generate category sections
+    categories.forEach(category => {
+        // Create category section
+        const section = document.createElement('div');
+        section.className = 'category-section';
+        section.id = `category-${category.toLowerCase().replace(/\s+/g, '-')}`;
+
+        // Category title (with ornamental rule either side)
+        const title = document.createElement('h2');
+        title.className = 'category-title';
+        title.innerHTML = `<span class="ornament">❧</span><span>${category}</span>`;
+        section.appendChild(title);
+
+        // Get items for this category
+        const categoryItems = menuData.items.filter(item => item.category === category);
+
+        // Sort items: pinned first, then by id
+        categoryItems.sort((a, b) => {
+            if (a.isPinned && !b.isPinned) return -1;
+            if (!a.isPinned && b.isPinned) return 1;
+            return a.id - b.id;
+        });
+
+        // Create items list
+        const itemsGrid = document.createElement('div');
+        itemsGrid.className = 'menu-items-list';
+
+        categoryItems.forEach(item => {
+            const itemCard = createMenuItemCard(item);
+            itemsGrid.appendChild(itemCard);
+        });
+
+        section.appendChild(itemsGrid);
+        container.appendChild(section);
+
+        // Add separator ornament between categories (except after last)
+        if (category !== categories[categories.length - 1]) {
+            const separator = document.createElement('div');
+            separator.className = 'category-separator';
+            separator.innerHTML = '<span class="dot"></span><span class="dot"></span><span class="dot"></span>';
+            container.appendChild(separator);
+        }
+    });
+}
+
+// Create a menu item row (classic dotted-leader menu style)
+function createMenuItemCard(item) {
+    const formattedPrice = formatPrice(item.price);
+    const symbol = 'LBP ';
+
+    const card = document.createElement('div');
+    card.className = 'menu-item';
+
+    // Thumbnail only shown if an image was actually provided —
+    // a printed menu doesn't reserve space for a photo it doesn't have
+    const imageHtml = item.image
+        ? `<img src="${item.image}" alt="${item.name}" class="item-thumb" onerror="this.remove()">`
+        : '';
+
+    // Arabic name sits on the far right in its own grid cell, connected to
+    // the price by a dotted leader — only rendered when a translation exists
+    const arabicHtml = item.nameAr
+        ? `<div class="arabic-cell"><span class="leader"></span><span class="menu-item-name-ar" dir="rtl">${item.nameAr}</span></div>`
+        : '<div class="arabic-cell"></div>';
+
+    card.innerHTML = `
+        ${imageHtml}
+        <div class="item-main">
+            <div class="item-heading">
+                <div class="name-cell">
+                    <h3 class="menu-item-name">${item.name}</h3>
+                    <span class="leader"></span>
+                </div>
+                <span class="item-price"><span class="currency">${symbol}</span>${formattedPrice}</span>
+                ${arabicHtml}
+            </div>
+            <span class="menu-item-category visually-hidden">${item.category}</span>
+            ${item.description ? `<p class="menu-item-description">${item.description}</p>` : ''}
+        </div>
+    `;
+
+    return card;
+}
+
+// Scroll to category section
+function scrollToCategory(category) {
+    const sectionId = `category-${category.toLowerCase().replace(/\s+/g, '-')}`;
+    const section = document.getElementById(sectionId);
+
+    if (section) {
+        // Calculate offset for sticky nav
+        const navHeight = document.getElementById('category-nav').offsetHeight;
+        const targetPosition = section.offsetTop - navHeight - 10;
+
+        window.scrollTo({
+            top: targetPosition,
+            behavior: 'smooth'
+        });
+
+        console.log('Scrolled to category:', category);
+    }
+}
+
+// Format price with commas (e.g., 100000 -> 100,000)
+function formatPrice(price) {
+    return price.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ",");
+}
+
+// Search functionality
+function searchItems(searchTerm) {
+    const term = searchTerm.toLowerCase();
+    const allSections = document.querySelectorAll('.category-section');
+
+    allSections.forEach(section => {
+        const items = section.querySelectorAll('.menu-item');
+        let hasVisibleItems = false;
+
+        items.forEach(item => {
+            const name = item.querySelector('.menu-item-name').textContent.toLowerCase();
+            const category = item.querySelector('.menu-item-category').textContent.toLowerCase();
+            const description = item.querySelector('.menu-item-description')?.textContent.toLowerCase() || '';
+
+            if (name.includes(term) || category.includes(term) || description.includes(term)) {
+                item.style.display = '';
+                hasVisibleItems = true;
+            } else {
+                item.style.display = 'none';
+            }
+        });
+
+        // Show/hide section based on whether it has visible items
+        section.style.display = hasVisibleItems ? '' : 'none';
+    });
+}
+
+// Initialize when page loads
+document.addEventListener('DOMContentLoaded', loadMenuData);
+</script>
+</body>
+</html>
